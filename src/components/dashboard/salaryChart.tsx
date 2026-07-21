@@ -47,7 +47,7 @@ export default function SalaryChart({ chartData }: { chartData: any[] }) {
                 marginBottom: '4px',
                 fontWeight: '600'
               }}
-              formatter={(value: number | string) => [`Rp ${new Intl.NumberFormat("id-ID").format(Number(value))}`, "Total Expenses"]}
+             formatter={(value: any) => [`Rp ${new Intl.NumberFormat("id-ID").format(Number(value))}`, 'Total']}
             />
             <Bar 
               dataKey="total" 
