@@ -52,7 +52,7 @@ export async function createSalaryGrade(data: { name: string, basicSalary: numbe
     // A. Insert Grade baru dan minta database mengembalikan ID barunya
     const newGrade = await db.insert(salaryGrades).values({
       name: data.name,
-      basicSalary: data.basicSalary
+      basicSalary: data.basicSalary.toString(),
     }).returning({ id: salaryGrades.id });
 
     const gradeId = newGrade[0].id;
