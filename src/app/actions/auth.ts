@@ -42,7 +42,7 @@ export async function createInitialAdmin(name: string, email: string, pass: stri
       name,
       email,
       password: hashedPassword,
-      role,
+      role: "user",
     });
     
     return { success: true };
