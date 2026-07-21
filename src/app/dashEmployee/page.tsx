@@ -1,9 +1,11 @@
+import { cookies } from "next/headers";
 import { getEmployeesDashboardStats } from "@/app/actions/payroll";
 import { CalendarClock, FileText, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Receipt } from "lucide-react";
 import { revalidatePath } from "next/cache";
 
+export const dynamic = "force-dynamic";
 export default async function EmployeeDashboardPage() {
   const res = await getEmployeesDashboardStats();
   
