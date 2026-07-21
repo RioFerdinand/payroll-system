@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Download, Search, FileText, X } from "lucide-react";
+import { Download, Search, FileText, X, BarChart as BarChartIcon } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { getReportsData } from "@/app/actions/payroll";
 
@@ -150,7 +150,7 @@ export default function ReportsPage() {
       {/* Chart Section */}
       <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm mb-8">
         <h2 className="text-lg font-bold mb-6 flex items-center gap-2">
-          <BarChart className="text-slate-400" size={20} /> Periodic Expenditure
+          <BarChartIcon className="text-slate-400" size={20} /> Periodic Expenditure
         </h2>
         <div className="h-[300px] w-full">
           {chartData.length > 0 ? (
