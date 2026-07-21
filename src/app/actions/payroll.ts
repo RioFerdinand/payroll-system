@@ -84,7 +84,7 @@ export async function getPayrollData(month: string, year: string) {
     const payrollList = results.map(emp => {
       const employeeGrade = allGrades.find(g => g.id === emp?.gradeId);
       const gradeBaseSalary = employeeGrade 
-        ? Number(employeeGrade.baseSalary || employeeGrade.basicSalary || employeeGrade.base_salary || 0) 
+        ? Number( employeeGrade.basicSalary || 0) 
         : 0;
       const baseSalary = gradeBaseSalary > 0 ? gradeBaseSalary : Number(emp.baseSalary || 0);
       const allowance = Number(emp.allowance || 0);
