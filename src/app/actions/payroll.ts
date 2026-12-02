@@ -248,7 +248,7 @@ export async function getDashboardStats() {
     const dbChartData = await db.select({
       month: reports.periodMonth,
       year: reports.periodYear,
-      // Karena netSalary disave sebagai string, kita harus CAST (ubah) ke NUMERIC untuk dijumlahkan
+      // Karena netSalary disave sebagai string, harus CAST (ubah) ke NUMERIC untuk dijumlahkan
       totalAmount: sql<number>`COALESCE(SUM(CAST(${reports.netSalary} AS NUMERIC)), 0)::float`, 
     })
     .from(reports)

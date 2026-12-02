@@ -3,25 +3,31 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, Home, CalendarClock, FileText, LogOut, Receipt } from "lucide-react"; 
-import { logoutUser } from "@/app/actions/auth";
+import { logoutUser } from "@/app/actions/auth"; 
+import Image from "next/image";
+
 
 export default function SidebarEmployee() {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
-<aside 
-      className={`${isOpen ? "w-64" : "w-20"} bg-[#0f172a] transition-all duration-300 flex flex-col shrink-0`}
+    <aside 
+      className={`${isOpen ? "w-64" : "w-20"} bg-[#0f172a] transition-all duration-300 flex flex-col shrink-0 print:hidden`}
     >
       {/* Logo Section & Toggle Button */}
       <div className="p-4 flex items-center justify-between border-b border-slate-800 h-20">
         
         {isOpen && (
-          <div className="flex items-center gap-2 overflow-hidden">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shrink-0">
-              <span className="text-white font-bold text-xl">$</span>
-            </div>
-            <div className="flex flex-col">
-              <h1 className="text-white font-bold text-lg leading-tight truncate">Payroll System</h1>
+          <div className="flex items-center overflow-hidden">
+            {/* Lebar container ditambah menjadi w-32 (128px) dan tinggi h-12 (48px) */}
+            <div className="w-44 h-14 flex items-center justify-center shrink-0 relative bg-white rounded-md p-1.5 shadow-sm">
+              <Image 
+                src="/image/logobakti.png" 
+                alt="Logo BAKTI" 
+                width={176} 
+                height={56} 
+                className="object-contain w-full h-full"
+              />
             </div>
           </div>
         )}

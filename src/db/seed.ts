@@ -133,7 +133,6 @@ async function main() {
 
     console.log("Seeding manual berhasil! Dashboard siap ditampilkan. ✅");
     
-    // Matikan script HANYA setelah KEDUA proses di atas selesai
     process.exit(0);
 
   } catch (error) {
@@ -141,6 +140,4 @@ async function main() {
     process.exit(1);
   }
 }
-
-// 3. EKSEKUSI
 main();
